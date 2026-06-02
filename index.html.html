@@ -1,0 +1,348 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>MathQuest 6° Primaria - Aprende jugando</title>
+<style>
+:root{
+  --bg:#fff7fb;--card:#ffffff;--ink:#263238;--muted:#607d8b;
+  --pink:#ff70a6;--blue:#4dabf7;--green:#51cf66;--yellow:#ffd43b;
+  --purple:#9775fa;--orange:#ff922b;--shadow:0 10px 25px rgba(0,0,0,.12);
+}
+*{box-sizing:border-box} body{margin:0;font-family:'Trebuchet MS',Arial,sans-serif;background:linear-gradient(135deg,#fff7fb,#e7f5ff);color:var(--ink)}
+header{position:sticky;top:0;z-index:10;background:linear-gradient(90deg,var(--pink),var(--purple),var(--blue));color:white;padding:16px 24px;box-shadow:var(--shadow)}
+header h1{margin:0;font-size:28px}.sub{font-size:14px;opacity:.95}
+.layout{display:grid;grid-template-columns:290px 1fr;gap:18px;padding:18px}
+nav{background:white;border-radius:22px;padding:16px;box-shadow:var(--shadow);height:calc(100vh - 115px);overflow:auto;position:sticky;top:96px}
+nav button{width:100%;border:0;margin:6px 0;padding:12px;border-radius:14px;background:#f1f3f5;text-align:left;font-weight:bold;cursor:pointer}
+nav button:hover{background:#d0ebff;transform:scale(1.02)}
+main{min-width:0}.hero{background:white;border-radius:28px;padding:26px;box-shadow:var(--shadow);display:grid;grid-template-columns:1.3fr .7fr;gap:18px;align-items:center}
+.mascot{font-size:110px;text-align:center;animation:bounce 1.5s infinite alternate}@keyframes bounce{from{transform:translateY(0)}to{transform:translateY(-12px)}}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:16px;margin-top:16px}
+.card{background:var(--card);border-radius:22px;padding:18px;box-shadow:var(--shadow);border:3px solid transparent}
+.card h2,.card h3{margin-top:0}.tag{display:inline-block;padding:5px 10px;border-radius:999px;background:#e7f5ff;margin:3px;font-size:13px}
+.lesson{display:none}.lesson.active{display:block}
+.kpi{display:flex;gap:12px;flex-wrap:wrap}.pill{background:white;border-radius:18px;padding:12px 16px;box-shadow:var(--shadow);font-weight:bold}
+.progress{height:18px;background:#e9ecef;border-radius:999px;overflow:hidden}.bar{height:100%;width:0;background:linear-gradient(90deg,var(--green),var(--blue),var(--purple));transition:.4s}
+.btn{border:0;border-radius:14px;padding:10px 14px;margin:5px;background:var(--blue);color:white;font-weight:bold;cursor:pointer}.btn:hover{filter:brightness(.95);transform:translateY(-1px)}
+.btn.pink{background:var(--pink)}.btn.green{background:var(--green)}.btn.orange{background:var(--orange)}.btn.purple{background:var(--purple)}
+.example{background:#fff3bf;border-left:7px solid var(--yellow);padding:12px;border-radius:12px;margin:10px 0}
+.easy{background:#e7f5ff;border-left:7px solid var(--blue);padding:12px;border-radius:12px;margin:10px 0}
+.quiz{background:#f8f9fa;border-radius:16px;padding:14px;margin-top:12px}.option{display:block;background:white;border:2px solid #dee2e6;border-radius:12px;padding:10px;margin:7px 0;cursor:pointer}
+.option.correct{border-color:#2f9e44;background:#d3f9d8}.option.wrong{border-color:#e03131;background:#ffe3e3}
+.badge{font-size:30px;margin:5px;filter:grayscale(1);opacity:.35}.badge.on{filter:none;opacity:1}
+table{width:100%;border-collapse:collapse;background:white;border-radius:14px;overflow:hidden}td,th{border:1px solid #e9ecef;padding:8px;text-align:left}th{background:#d0ebff}
+footer{text-align:center;color:#607d8b;padding:25px}
+@media(max-width:850px){.layout{grid-template-columns:1fr}nav{position:relative;height:auto;top:0}.hero{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<header>
+  <h1>🚀 MathQuest 6° Primaria</h1>
+  <div class="sub">Una página interactiva para aprender Matemática jugando, pensada para una niña de 12 años.</div>
+</header>
+
+<div class="layout">
+<nav>
+  <button onclick="show('inicio')">🏠 Inicio</button>
+  <button onclick="show('aritmetica')">🔢 Aritmética completa</button>
+  <button onclick="show('fracciones')">🍕 Fracciones, decimales y porcentajes</button>
+  <button onclick="show('mcm')">🧩 Primos, factores, MCD y MCM</button>
+  <button onclick="show('conjuntos')">🟣 Conjuntos</button>
+  <button onclick="show('geometria')">📐 Geometría completa</button>
+  <button onclick="show('algebra')">🔣 Álgebra inicial</button>
+  <button onclick="show('razonamiento')">🧠 Razonamiento Matemático</button>
+  <button onclick="show('estadistica')">📊 Estadística y probabilidad</button>
+  <button onclick="show('juegos')">🎮 Juegos y retos</button>
+  <button onclick="show('evaluacion')">🏆 Evaluación final</button>
+</nav>
+
+<main>
+<section id="inicio" class="lesson active">
+  <div class="hero">
+    <div>
+      <h2>Hola, exploradora matemática 🌟</h2>
+      <p>Esta página está hecha para que aprendas sin aburrirte. Cada tema tiene explicación fácil, ejemplos, pistas y retos.</p>
+      <div class="kpi">
+        <div class="pill">⭐ Puntos: <span id="score">0</span></div>
+        <div class="pill">🔥 Nivel: <span id="level">Exploradora</span></div>
+        <div class="pill">🏅 Insignias: <span id="badgeCount">0</span>/8</div>
+      </div>
+      <h3>Progreso</h3><div class="progress"><div class="bar" id="bar"></div></div>
+      <p id="motivacion">Empieza con un reto pequeño. ¡Tú puedes!</p>
+      <button class="btn pink" onclick="show('aritmetica')">Comenzar aventura</button>
+    </div>
+    <div class="mascot">🦊</div>
+  </div>
+  <div class="grid">
+    <div class="card"><h3>Cómo usarla</h3><p>Lee una explicación corta, mira el ejemplo y responde el reto. Si fallas, no pasa nada: la página te ayuda.</p></div>
+    <div class="card"><h3>Temas incluidos</h3><p>Aritmética, Geometría, Álgebra, Razonamiento Matemático, Estadística, Probabilidad y juegos.</p></div>
+    <div class="card"><h3>Modo motivador</h3><p>Ganas puntos, desbloqueas insignias y avanzas de nivel.</p><div id="badges"><span class="badge">🔢</span><span class="badge">🍕</span><span class="badge">🧩</span><span class="badge">📐</span><span class="badge">🔣</span><span class="badge">🧠</span><span class="badge">📊</span><span class="badge">🏆</span></div></div>
+  </div>
+</section>
+
+<section id="aritmetica" class="lesson">
+<div class="card"><h2>🔢 Aritmética completa</h2>
+<p>La aritmética estudia los números y las operaciones. En 6.º de primaria debes manejar números naturales, enteros, operaciones combinadas, múltiplos, divisores, razones y proporciones.</p>
+<div class="grid">
+<div class="card"><h3>Sistema de numeración decimal</h3><p>Usamos 10 cifras: 0,1,2,3,4,5,6,7,8,9. Cada cifra vale según su posición.</p><div class="example">Ejemplo: 58 324 = 5 decenas de millar + 8 unidades de millar + 3 centenas + 2 decenas + 4 unidades.</div></div>
+<div class="card"><h3>Operaciones combinadas</h3><p>Orden: paréntesis, potencias/raíces, multiplicación/división, suma/resta.</p><div class="example">Ejemplo: 8 + 3 × 4 = 8 + 12 = 20.</div></div>
+<div class="card"><h3>Números enteros</h3><p>Incluyen positivos, negativos y cero. Sirven para deudas, temperaturas bajo cero o pisos subterráneos.</p><div class="example">Ejemplo: Si tienes S/ 20 y debes S/ 35, tu saldo es -15.</div></div>
+<div class="card"><h3>Razones y proporciones</h3><p>Una razón compara dos cantidades. Una proporción iguala dos razones.</p><div class="example">Ejemplo: 2/3 = 4/6, porque al simplificar 4/6 se obtiene 2/3.</div></div>
+</div>
+<div class="quiz" data-badge="0"><b>Reto:</b> ¿Cuánto es 6 + 4 × 3?</div>
+<label class="option" onclick="answer(this,false)">30</label><label class="option" onclick="answer(this,true)">18</label><label class="option" onclick="answer(this,false)">24</label>
+<button class="btn" onclick="help('Primero multiplicas 4 × 3 = 12. Luego sumas 6 + 12 = 18.')">💡 Dame una pista</button>
+</div>
+</section>
+
+<section id="fracciones" class="lesson">
+<div class="card"><h2>🍕 Fracciones, decimales y porcentajes</h2>
+<p>Estos temas sirven para repartir, comparar precios, calcular descuentos y entender gráficos.</p>
+<table><tr><th>Tema</th><th>Explicación fácil</th><th>Ejemplo</th></tr>
+<tr><td>Fracción propia</td><td>El numerador es menor que el denominador.</td><td>3/5</td></tr>
+<tr><td>Fracción impropia</td><td>El numerador es mayor o igual que el denominador.</td><td>7/4</td></tr>
+<tr><td>Equivalentes</td><td>Representan la misma cantidad.</td><td>1/2 = 2/4 = 3/6</td></tr>
+<tr><td>Decimal</td><td>Número con coma decimal.</td><td>0,75</td></tr>
+<tr><td>Porcentaje</td><td>Significa “de cada 100”.</td><td>25% = 25/100 = 1/4</td></tr>
+</table>
+<div class="example">Si una blusa cuesta S/ 80 y tiene 25% de descuento: 25% de 80 = 20. Precio final: S/ 60.</div>
+<div class="quiz" data-badge="1"><b>Reto:</b> ¿Cuál es equivalente a 1/2?</div>
+<label class="option" onclick="answer(this,true)">3/6</label><label class="option" onclick="answer(this,false)">2/5</label><label class="option" onclick="answer(this,false)">4/9</label>
+<button class="btn purple" onclick="help('Multiplica arriba y abajo por el mismo número: 1/2 × 3/3 = 3/6.')">Explícame fácil</button>
+</div>
+</section>
+
+<section id="mcm" class="lesson">
+<div class="card"><h2>🧩 Números primos, compuestos, factores primos, MCD y MCM</h2>
+<div class="grid">
+<div class="card"><h3>Números primos</h3><p>Tienen exactamente dos divisores: 1 y ellos mismos.</p><div class="example">2, 3, 5, 7, 11, 13, 17, 19.</div></div>
+<div class="card"><h3>Números compuestos</h3><p>Tienen más de dos divisores.</p><div class="example">12 es compuesto porque se divide entre 1,2,3,4,6 y 12.</div></div>
+<div class="card"><h3>Factores primos</h3><p>Es descomponer un número usando solo números primos.</p><div class="example">60 = 2 × 2 × 3 × 5 = 2² × 3 × 5.</div></div>
+<div class="card"><h3>MCD</h3><p>Es el mayor divisor común de dos o más números.</p><div class="example">MCD(12,18): 12={1,2,3,4,6,12}; 18={1,2,3,6,9,18}. MCD=6.</div></div>
+<div class="card"><h3>MCM</h3><p>Es el menor múltiplo común de dos o más números.</p><div class="example">MCM(6,8): múltiplos de 6: 6,12,18,24. De 8: 8,16,24. MCM=24.</div></div>
+</div>
+<div class="easy"><b>Truco:</b> Para el MCM piensa en “cuándo se encuentran”. Si una alarma suena cada 6 min y otra cada 8 min, juntas suenan cada 24 min.</div>
+<div class="quiz" data-badge="2"><b>Reto:</b> ¿Cuál es el MCM de 4 y 6?</div>
+<label class="option" onclick="answer(this,false)">8</label><label class="option" onclick="answer(this,true)">12</label><label class="option" onclick="answer(this,false)">24</label>
+<button class="btn orange" onclick="help('Múltiplos de 4: 4, 8, 12. Múltiplos de 6: 6, 12. El primero común es 12.')">Dame una pista</button>
+</div>
+</section>
+
+
+<section id="conjuntos" class="lesson">
+<div class="card"><h2>🟣 Conjuntos</h2>
+<p>Un conjunto es una colección de elementos que tienen una característica común. Por ejemplo: útiles escolares, frutas, números pares o estudiantes de un aula.</p>
+
+<div class="grid">
+<div class="card">
+<h3>1. ¿Cómo se representa un conjunto?</h3>
+<p>Se nombra con letras mayúsculas: A, B, C. Sus elementos se colocan entre llaves.</p>
+<div class="example">A = {2, 4, 6, 8} <br>Se lee: “A es el conjunto formado por 2, 4, 6 y 8”.</div>
+</div>
+
+<div class="card">
+<h3>2. Pertenencia</h3>
+<p>Se usa el símbolo ∈ cuando un elemento pertenece a un conjunto, y ∉ cuando no pertenece.</p>
+<div class="example">Si A = {1, 3, 5, 7}, entonces: <br>3 ∈ A ✅ <br>4 ∉ A ❌</div>
+</div>
+
+<div class="card">
+<h3>3. Conjunto vacío</h3>
+<p>Es el conjunto que no tiene elementos. Se representa así: ∅ o { }.</p>
+<div class="example">B = {números naturales menores que 0} = ∅</div>
+</div>
+
+<div class="card">
+<h3>4. Subconjunto</h3>
+<p>Un conjunto es subconjunto de otro cuando todos sus elementos están dentro del otro conjunto.</p>
+<div class="example">A = {2, 4} y B = {2, 4, 6, 8}. Entonces A ⊂ B.</div>
+</div>
+
+<div class="card">
+<h3>5. Unión de conjuntos</h3>
+<p>La unión junta todos los elementos de dos conjuntos, sin repetir.</p>
+<div class="example">A = {1, 2, 3} <br>B = {3, 4, 5} <br>A ∪ B = {1, 2, 3, 4, 5}</div>
+</div>
+
+<div class="card">
+<h3>6. Intersección de conjuntos</h3>
+<p>La intersección contiene solo los elementos que se repiten en ambos conjuntos.</p>
+<div class="example">A = {1, 2, 3, 4} <br>B = {3, 4, 5, 6} <br>A ∩ B = {3, 4}</div>
+</div>
+
+<div class="card">
+<h3>7. Diferencia de conjuntos</h3>
+<p>La diferencia contiene los elementos que están en el primer conjunto, pero no en el segundo.</p>
+<div class="example">A = {1, 2, 3, 4} <br>B = {3, 4, 5} <br>A − B = {1, 2}</div>
+</div>
+
+<div class="card">
+<h3>8. Diferencia simétrica</h3>
+<p>Son los elementos que pertenecen a A o a B, pero no a los dos al mismo tiempo.</p>
+<div class="example">A = {1, 2, 3} <br>B = {3, 4, 5} <br>A △ B = {1, 2, 4, 5}</div>
+</div>
+</div>
+
+<div class="easy">
+<b>Truco fácil:</b><br>
+∪ significa “juntar todo”.<br>
+∩ significa “solo lo que se repite”.<br>
+− significa “quitar”.<br>
+⊂ significa “está dentro de”.
+</div>
+
+<div class="card">
+<h3>Diagrama de Venn</h3>
+<p>Sirve para organizar conjuntos con círculos. La parte donde los círculos se cruzan representa la intersección.</p>
+<svg width="330" height="180">
+  <circle cx="130" cy="90" r="65" fill="#d0ebff" stroke="#4dabf7" stroke-width="4"/>
+  <circle cx="200" cy="90" r="65" fill="#ffe3ec" stroke="#ff70a6" stroke-width="4" opacity="0.85"/>
+  <text x="85" y="90" font-size="18">A</text>
+  <text x="235" y="90" font-size="18">B</text>
+  <text x="158" y="95" font-size="16">A∩B</text>
+</svg>
+</div>
+
+<div class="quiz" data-badge="5"><b>Reto 1:</b> Si A = {2, 4, 6} y B = {4, 6, 8}, ¿cuál es A ∩ B?</div>
+<label class="option" onclick="answer(this,true)">{4, 6}</label>
+<label class="option" onclick="answer(this,false)">{2, 8}</label>
+<label class="option" onclick="answer(this,false)">{2, 4, 6, 8}</label>
+
+<div class="quiz"><b>Reto 2:</b> Si A = {1, 2, 3} y B = {3, 4, 5}, ¿cuál es A ∪ B?</div>
+<label class="option" onclick="answer(this,false)">{3}</label>
+<label class="option" onclick="answer(this,true)">{1, 2, 3, 4, 5}</label>
+<label class="option" onclick="answer(this,false)">{1, 2}</label>
+
+<div class="quiz"><b>Reto 3:</b> Si A = {5, 6, 7, 8} y B = {7, 8, 9}, ¿cuál es A − B?</div>
+<label class="option" onclick="answer(this,true)">{5, 6}</label>
+<label class="option" onclick="answer(this,false)">{7, 8}</label>
+<label class="option" onclick="answer(this,false)">{5, 6, 7, 8, 9}</label>
+
+<button class="btn purple" onclick="help('Recuerda: unión junta todo, intersección busca lo repetido y diferencia quita los elementos del segundo conjunto.')">💡 Explícame fácil</button>
+</div>
+</section>
+
+<section id="geometria" class="lesson">
+<div class="card"><h2>📐 Geometría completa</h2>
+<p>La geometría estudia formas, medidas, líneas, ángulos y figuras. Sirve para dibujar, construir, decorar y resolver problemas de espacio.</p>
+<div class="grid">
+<div class="card"><h3>Rectas, planos y segmentos</h3><p>La recta no tiene fin. El segmento tiene inicio y fin. El plano es una superficie ilimitada.</p></div>
+<div class="card"><h3>Ángulos</h3><p>Agudo: menor de 90°. Recto: 90°. Obtuso: mayor de 90° y menor de 180°. Llano: 180°.</p></div>
+<div class="card"><h3>Triángulos</h3><p>Por lados: equilátero, isósceles, escaleno. Por ángulos: acutángulo, rectángulo, obtusángulo.</p><div class="example">La suma de ángulos internos de un triángulo siempre es 180°.</div></div>
+<div class="card"><h3>Polígonos</h3><p>Figuras cerradas con lados rectos: triángulo, cuadrilátero, pentágono, hexágono.</p></div>
+<div class="card"><h3>Circunferencia y círculo</h3><p>Circunferencia es el borde; círculo es toda la región interior.</p></div>
+<div class="card"><h3>Perímetro y área</h3><p>Perímetro: suma de lados. Área: superficie que ocupa una figura.</p><div class="example">Rectángulo de 8 cm × 5 cm: perímetro = 26 cm; área = 40 cm².</div></div>
+</div>
+<div class="quiz" data-badge="3"><b>Reto:</b> ¿Cuánto suman los ángulos internos de un triángulo?</div>
+<label class="option" onclick="answer(this,false)">90°</label><label class="option" onclick="answer(this,true)">180°</label><label class="option" onclick="answer(this,false)">360°</label>
+<button class="btn green" onclick="drawTriangle()">Muéstrame un dibujo</button><div id="draw"></div>
+</div>
+</section>
+
+<section id="algebra" class="lesson">
+<div class="card"><h2>🔣 Álgebra inicial</h2>
+<p>El álgebra usa letras para representar números desconocidos. Es como resolver misterios matemáticos.</p>
+<div class="grid">
+<div class="card"><h3>Expresión algebraica</h3><p>Combina números, letras y signos.</p><div class="example">3x + 5 significa “triple de un número más cinco”.</div></div>
+<div class="card"><h3>Términos semejantes</h3><p>Tienen la misma parte literal.</p><div class="example">4x y 7x son semejantes. 4x + 7x = 11x.</div></div>
+<div class="card"><h3>Valor numérico</h3><p>Reemplazas la letra por un número.</p><div class="example">Si x=2, entonces 3x+5 = 3(2)+5 = 11.</div></div>
+<div class="card"><h3>Ecuaciones</h3><p>Son igualdades con una incógnita.</p><div class="example">x + 8 = 15 → x = 7.</div></div>
+<div class="card"><h3>Inecuaciones</h3><p>Usan &gt;, &lt;, ≥, ≤.</p><div class="example">x + 2 &gt; 5 → x &gt; 3.</div></div>
+</div>
+<div class="quiz" data-badge="4"><b>Reto:</b> Si x = 3, ¿cuánto vale 2x + 4?</div>
+<label class="option" onclick="answer(this,false)">7</label><label class="option" onclick="answer(this,true)">10</label><label class="option" onclick="answer(this,false)">14</label>
+<button class="btn purple" onclick="help('Reemplaza x por 3: 2(3)+4 = 6+4 = 10.')">Resuélvelo paso a paso</button>
+</div>
+</section>
+
+<section id="razonamiento" class="lesson">
+<div class="card"><h2>🧠 Razonamiento Matemático</h2>
+<p>Es pensar con lógica. No solo se calcula: se observa, se compara, se ordena y se descubre patrones.</p>
+<div class="grid">
+<div class="card"><h3>Conjuntos</h3><p>Agrupación de elementos. Se usan ∪ unión, ∩ intersección y − diferencia.</p><div class="example">A={1,2,3}, B={3,4}. A∩B={3}; A∪B={1,2,3,4}.</div></div>
+<div class="card"><h3>Conteo de figuras</h3><p>Consiste en contar todas las figuras simples y compuestas sin repetir.</p></div>
+<div class="card"><h3>Criptoaritmética</h3><p>Letras o símbolos representan cifras. Hay que descubrir su valor.</p></div>
+<div class="card"><h3>Orden de información</h3><p>Se resuelve organizando pistas en tablas.</p></div>
+<div class="card"><h3>Cuadros de decisión</h3><p>Ayudan a marcar sí/no hasta encontrar la respuesta.</p></div>
+<div class="card"><h3>Analogías y patrones</h3><p>Buscan relaciones: suma, resta, doble, mitad, forma o posición.</p></div>
+</div>
+<div class="quiz" data-badge="5"><b>Reto:</b> A={2,4,6} y B={4,6,8}. ¿Cuál es A∩B?</div>
+<label class="option" onclick="answer(this,true)">{4,6}</label><label class="option" onclick="answer(this,false)">{2,8}</label><label class="option" onclick="answer(this,false)">{2,4,6,8}</label>
+<button class="btn" onclick="help('La intersección contiene los elementos que están en los dos conjuntos.')">Dame una pista</button>
+</div>
+</section>
+
+<section id="estadistica" class="lesson">
+<div class="card"><h2>📊 Estadística y probabilidad</h2>
+<p>La estadística organiza datos. La probabilidad estudia qué tan posible es que ocurra algo.</p>
+<div class="grid">
+<div class="card"><h3>Tabla de frecuencia</h3><p>Muestra cuántas veces aparece cada dato.</p></div>
+<div class="card"><h3>Media</h3><p>Es el promedio: sumas los datos y divides entre la cantidad.</p><div class="example">Notas: 12, 14, 16. Media = 42/3 = 14.</div></div>
+<div class="card"><h3>Moda</h3><p>Es el dato que más se repite.</p><div class="example">En 10, 12, 12, 15, la moda es 12.</div></div>
+<div class="card"><h3>Mediana</h3><p>Es el dato central cuando están ordenados.</p><div class="example">5, 7, 9 → mediana 7.</div></div>
+<div class="card"><h3>Probabilidad simple</h3><p>Casos favorables entre casos posibles.</p><div class="example">En un dado, P(sacar 6)=1/6.</div></div>
+</div>
+<div class="quiz" data-badge="6"><b>Reto:</b> ¿Cuál es la moda de 5, 8, 8, 9, 10?</div>
+<label class="option" onclick="answer(this,false)">5</label><label class="option" onclick="answer(this,true)">8</label><label class="option" onclick="answer(this,false)">10</label>
+</div>
+</section>
+
+<section id="juegos" class="lesson">
+<div class="card"><h2>🎮 Juegos y retos</h2>
+<div class="grid">
+<div class="card"><h3>🎯 Ruleta matemática</h3><p>Presiona y recibe un reto.</p><button class="btn pink" onclick="roulette()">Girar ruleta</button><p id="ruleta"></p></div>
+<div class="card"><h3>🕵️ Detective de primos</h3><p>Encuentra si el número es primo o compuesto.</p><input id="primeInput" type="number" placeholder="Escribe un número" style="padding:10px;border-radius:10px;border:1px solid #ccc"><button class="btn" onclick="checkPrime()">Revisar</button><p id="primeOut"></p></div>
+<div class="card"><h3>⚖️ Balance de ecuaciones</h3><p>Resuelve: x + 9 = 20</p><input id="eqInput" type="number" placeholder="x = ?" style="padding:10px;border-radius:10px;border:1px solid #ccc"><button class="btn green" onclick="checkEq()">Responder</button><p id="eqOut"></p></div>
+<div class="card"><h3>⏱️ Reto rápido</h3><p id="fastQ">Haz clic para empezar.</p><button class="btn orange" onclick="fast()">Nuevo reto</button></div>
+</div>
+</div>
+</section>
+
+<section id="evaluacion" class="lesson">
+<div class="card"><h2>🏆 Evaluación final: desbloquea tu certificado</h2>
+<p>Responde estos retos para ganar la última insignia.</p>
+<div class="quiz" data-badge="7"><b>1.</b> ¿Cuál es el MCD de 12 y 18?</div><label class="option" onclick="answer(this,true)">6</label><label class="option" onclick="answer(this,false)">12</label>
+<div class="quiz"><b>2.</b> ¿Qué operación va primero en 5 + 2 × 6?</div><label class="option" onclick="answer(this,true)">Multiplicación</label><label class="option" onclick="answer(this,false)">Suma</label>
+<div class="quiz"><b>3.</b> Área de un rectángulo de 7 × 4</div><label class="option" onclick="answer(this,true)">28</label><label class="option" onclick="answer(this,false)">22</label>
+<button class="btn purple" onclick="certificate()">Ver certificado</button><div id="cert"></div>
+</div>
+</section>
+
+<footer>MathQuest 6° Primaria · Aprende jugando · Versión interactiva</footer>
+</main>
+</div>
+
+<script>
+let score=Number(localStorage.getItem('score')||0);
+let badges=JSON.parse(localStorage.getItem('badges')||'[]');
+function update(){
+ document.getElementById('score').textContent=score;
+ document.getElementById('badgeCount').textContent=badges.length;
+ document.getElementById('bar').style.width=Math.min(100,score)+'%';
+ document.getElementById('level').textContent= score<30?'Exploradora':score<70?'Detective numérica':'Genia matemática';
+ document.querySelectorAll('.badge').forEach((b,i)=>{if(badges.includes(i))b.classList.add('on')});
+ localStorage.setItem('score',score);localStorage.setItem('badges',JSON.stringify(badges));
+}
+function show(id){document.querySelectorAll('.lesson').forEach(s=>s.classList.remove('active'));document.getElementById(id).classList.add('active');scrollTo(0,0)}
+function answer(el,ok){
+ if(el.classList.contains('correct')||el.classList.contains('wrong'))return;
+ el.classList.add(ok?'correct':'wrong');
+ if(ok){score+=10;let q=el.previousElementSibling; while(q && !q.classList?.contains('quiz')) q=q.previousElementSibling; let b=q?.dataset?.badge; if(b!==undefined&&!badges.includes(Number(b))) badges.push(Number(b)); speak('¡Muy bien! Ganaste puntos.');}
+ else{speak('Casi. Revisa la pista y vuelve a intentar.');}
+ update()
+}
+function help(t){alert('💡 '+t)}
+function speak(t){document.getElementById('motivacion').textContent=t}
+function drawTriangle(){document.getElementById('draw').innerHTML='<svg width="220" height="150"><polygon points="110,15 25,130 195,130" fill="#d0ebff" stroke="#4dabf7" stroke-width="4"/><text x="95" y="55">60°</text><text x="45" y="120">60°</text><text x="160" y="120">60°</text></svg><p>60° + 60° + 60° = 180°</p>'}
+function roulette(){let r=['Calcula 25% de 80','Halla MCM de 5 y 10','Resuelve x+6=14','Cuenta cuántos lados tiene un hexágono','Convierte 1/2 a decimal','Dime si 17 es primo'];document.getElementById('ruleta').textContent=r[Math.floor(Math.random()*r.length)]}
+function isPrime(n){if(n<2)return false;for(let i=2;i*i<=n;i++)if(n%i==0)return false;return true}
+function checkPrime(){let n=Number(document.getElementById('primeInput').value);document.getElementById('primeOut').textContent=isPrime(n)?'✅ Es primo: solo se divide entre 1 y '+n:'🧩 Es compuesto o no es primo.';score+=5;update()}
+function checkEq(){let x=Number(document.getElementById('eqInput').value);document.getElementById('eqOut').textContent=x===11?'✅ Correcto, x=11':'❌ Recuerda: 20 - 9 = 11'; if(x===11)score+=10;update()}
+function fast(){let a=Math.floor(Math.random()*10)+1,b=Math.floor(Math.random()*10)+1;document.getElementById('fastQ').innerHTML=`¿Cuánto es ${a} × ${b}? <button class="btn" onclick="alert('${a*b}')">Ver respuesta</button>`}
+function certificate(){document.getElementById('cert').innerHTML='<div class="card" style="border-color:#ffd43b;text-align:center"><h2>🏅 Certificado MathQuest</h2><p>Reconocimiento por completar retos de 6.º de primaria.</p><h3>¡Sigue practicando, campeona!</h3></div>'}
+update()
+</script>
+</body>
+</html>
